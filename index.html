@@ -504,7 +504,7 @@ html.embed body { background: transparent !important; padding: 0 !important; min
 html.embed .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
 html.embed .vp { margin: 0; }
 </style>
-<script src="shell.js?v=20261126"></script>
+<script src="shell.js?v=20261130a"></script>
 <div class="wrap">
   <header class="top">
     <div>
@@ -557,7 +557,9 @@ html.embed .vp { margin: 0; }
       <label class="check" for="r-guar"><input id="r-guar" type="checkbox"> 다음 5성 픽업 확정</label>
       <label class="check" for="r-welkin"><input id="r-welkin" type="checkbox"> 공월 축복</label>
       <span class="muted" id="r-sum"></span>
+      <button class="btn sm" type="button" data-act="uigf-import" title="기원 기록 앱에서 내보낸 UIGF(.json) 파일로 스택·픽업 확정을 채워요">기원 기록 파일로 스택 채우기</button>
     </div>
+    <p class="legend" id="r-gacha" hidden></p>
     <section class="panel ledger" id="ledger" aria-label="원석 가계부"></section>
     <div id="ai-off" class="notice" hidden><p>AI 상담은 claude.ai에서 연 앱에서만 쓸 수 있습니다. <a href="https://claude.ai/artifact/XtnB8FRdbqba4gtFcr5WLr" target="_blank" rel="noopener">claude.ai에서 열기</a> (Google 동기화와는 별개라, 그쪽에는 캐릭터를 따로 입력하거나 백업으로 옮겨야 합니다)</p></div>
     <div id="ai-box" hidden>
@@ -686,12 +688,12 @@ html.embed .vp { margin: 0; }
   </div>
 </dialog>
 
-<script src="wfit.js?v=20261126"></script>
-<script src="builds.js?v=20261126"></script>
-<script src="weapons.js?v=20261126"></script>
-<script src="rot.js?v=20261126"></script>
-<script src="names.js?v=20261126"></script>
-<script src="account.js?v=20261126"></script>
+<script src="wfit.js?v=20261130a"></script>
+<script src="builds.js?v=20261130a"></script>
+<script src="weapons.js?v=20261130a"></script>
+<script src="rot.js?v=20261130a"></script>
+<script src="names.js?v=20261130a"></script>
+<script src="account.js?v=20261130a"></script>
 <script>
 // ───────── 데이터 ─────────
 const EL = { pyro:'불', hydro:'물', anemo:'바람', electro:'번개', dendro:'풀', cryo:'얼음', geo:'바위' };
@@ -2421,6 +2423,49 @@ function renderBanners() {
     ${b.chron ? `<div class="bn-chron"><p class="bn-note"><b>${esc(b.chron.n)}</b> · 5성 1명을 골라 뽑는 묶음 기원(따로 천장, 뒤얽힌 인연 사용)</p><div class="bn-who">${who(b.chron.five, 5)}</div>${b.chron.weapons ? `<p class="bn-note">무기: ${b.chron.weapons.map(esc).join(', ')}</p>` : ''}</div>` : ''}${b.note ? `<p class="bn-note">${esc(b.note)}</p>` : ''}</div>`).join('');
 }
 
+// ───────── 기원 기록 파일(UIGF) → 뽑기 스택 ─────────
+// 기원 기록 앱(UIGF 형식 내보내기 지원)에서 내보낸 JSON을 이 브라우저 안에서만 읽음. 파일은 어디에도 올리지 않고, 계산한 숫자만 저장
+// 기원 종류(uigf_gacha_type): 301 캐릭터 이벤트(400 포함) · 302 무기 · 500 집록 · 200 상시
+// 상시 5성 캐릭터: 픽업 기원에서 이게 나왔으면 50:50에서 진 것 → 다음 5성은 픽업 확정
+const STD5 = ['다이루크', '진', '각청', '모나', '치치', '타이나리', '데히야', '유메미즈키 미즈키', 'Diluc', 'Jean', 'Keqing', 'Mona', 'Qiqi', 'Tighnari', 'Dehya', 'Yumemizuki Mizuki'];
+function parseUigf(j) {
+  // v4: { hk4e: [{ uid, list }] } · v2~v3: { info: { uid }, list }
+  let acc = null;
+  if (Array.isArray(j.hk4e) && j.hk4e.length) acc = j.hk4e.slice().sort((a, b) => (b.list || []).length - (a.list || []).length)[0];
+  else if (Array.isArray(j.list)) acc = { uid: j.info && j.info.uid, list: j.list };
+  if (!acc || !(acc.list || []).length) throw new Error('UIGF 기원 기록 파일이 아니에요');
+  const pool = r => { const t = String(r.uigf_gacha_type || r.gacha_type || ''); return t === '400' ? '301' : t; };
+  const ord = (a, b) => a.id && b.id ? (a.id.length - b.id.length) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : String(a.time).localeCompare(String(b.time));
+  const stat = t => {
+    const L = acc.list.filter(r => pool(r) === t).map(r => ({ ...r, id: String(r.id || '') })).sort(ord);
+    let last = -1; L.forEach((r, i) => { if (String(r.rank_type) === '5') last = i; });
+    return { n: L.length, pity: L.length - 1 - last, last: last >= 0 ? L[last].name : null, lastAt: last >= 0 ? String(L[last].time || '').slice(0, 10) : null };
+  };
+  const c = stat('301');
+  return { at: Date.now(), char: c, guar: !!(c.last && STD5.includes(c.last)), weapon: stat('302'), chron: stat('500'), total: acc.list.length };
+}
+const uigfInput = document.createElement('input');
+uigfInput.type = 'file'; uigfInput.accept = '.json,application/json'; uigfInput.hidden = true;
+document.body.appendChild(uigfInput);
+uigfInput.addEventListener('change', async () => {
+  const f = uigfInput.files[0]; uigfInput.value = '';
+  if (!f) return;
+  try {
+    const g = parseUigf(await ACCT.readFile(f));
+    const r = resOf();
+    r.pity = clamp(g.char.pity, 0, 89); r.guar = g.guar; r.gacha = g;
+    saveSettings(); renderRes();
+    toast(`기원 기록 ${g.total}개 읽음 · 캐릭터 스택 ${r.pity}${g.guar ? ' · 다음 5성 픽업 확정' : ''}`);
+  } catch (e) { toast('불러오지 못했어요: ' + (e.message || '파일 형식 오류')); }
+});
+document.addEventListener('click', e => { if (e.target.closest('[data-act="uigf-import"]')) uigfInput.click(); });
+function gachaLine(r) {
+  const g = r.gacha; if (!g) return '';
+  const when = new Date(g.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const last = g.char.last ? `마지막 5성 ${g.char.last}${g.char.lastAt ? `(${g.char.lastAt})` : ''} — ${g.guar ? '상시 캐릭터라 50:50에서 짐 → 다음은 픽업 확정' : '픽업 캐릭터 → 다음은 50:50'}` : '아직 5성 기록 없음';
+  return `기원 기록 파일 기준(${when}): 캐릭터 ${g.char.pity}뽑째 · ${last} · 무기 ${g.weapon.pity}뽑째 · 집록 ${g.chron.pity}뽑째. 그 뒤로 뽑았으면 파일을 다시 넣거나 숫자를 직접 고치세요. 상시 캐릭터 판정이 틀리면 '다음 5성 픽업 확정'을 직접 바꿔 주세요.`;
+}
+
 // 보유 재화(계정 데이터와 함께 동기화)
 const resOf = () => S.res || (S.res = { primo: 0, fate: 0, pity: 0, guar: false, welkin: false });
 const pullsOf = r => Math.floor((r.primo || 0) / 160) + (r.fate || 0);
@@ -2429,6 +2474,7 @@ function renderRes() {
   $('#r-primo').value = r.primo || ''; $('#r-fate').value = r.fate || ''; $('#r-pity').value = r.pity || '';
   $('#r-guar').checked = !!r.guar; $('#r-welkin').checked = !!r.welkin;
   $('#r-sum').textContent = `지금 ${pullsOf(r)}뽑`;
+  const gl = $('#r-gacha'); gl.hidden = !r.gacha; gl.textContent = gachaLine(r);
   renderLedger();
 }
 for (const [id, k] of [['r-primo', 'primo'], ['r-fate', 'fate'], ['r-pity', 'pity']])
@@ -2552,7 +2598,7 @@ function accountBrief() {
     + (b.chron ? ` / ${b.chron.n}(같은 기간, 골라 뽑기) 5성: ${b.chron.five.map(five).join(', ')}${b.chron.weapons ? ' · 무기: ' + b.chron.weapons.join(', ') : ''}` : '') + (b.note ? ` / ${b.note}` : '')).join('\n');
   return `오늘: ${new Date().toISOString().slice(0, 10)}
 모험 등급 ${ar()}, 세계 레벨 ${wl()}${S.sample ? ' (주의: 아직 예시 데이터)' : ''}
-재화: 원석 ${r.primo || 0}, 뒤얽힌 인연 ${r.fate || 0} → ${pullsOf(r)}뽑 / 캐릭터 스택 ${r.pity || 0} / ${r.guar ? '다음 5성 픽업 확정' : '반천장(50:50) 상태'} / 공월 축복 ${r.welkin ? '사용' : '미사용'}
+재화: 원석 ${r.primo || 0}, 뒤얽힌 인연 ${r.fate || 0} → ${pullsOf(r)}뽑 / 캐릭터 스택 ${r.pity || 0}${r.gacha ? ` (무기 기원 ${r.gacha.weapon.pity}뽑째, 집록 기원 ${r.gacha.chron.pity}뽑째, 기록 파일 기준)` : ''} / ${r.guar ? '다음 5성 픽업 확정' : '반천장(50:50) 상태'} / 공월 축복 ${r.welkin ? '사용' : '미사용'}
 ${ledgerBrief()}
 
 [보유 캐릭터]
