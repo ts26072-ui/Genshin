@@ -133,6 +133,9 @@ const RAW = [
  ['illuga','일루가','geo','polearm',4,'sup','em',160,0,'EQ'],
  ['zibai','자백','geo','sword',5,'main','def',130,1,'EQ'],
  ['linnea','린네아','geo','bow',5,'sup/heal','def',160,1,'EQ'],
+ // 7.3 신캐(2026-12-16 출시) — genshin-db·티어표·나무위키 평가에 아직 없어 역할·원충·핵심 특성은 출시 직후 빌드 가이드 기준 추정
+ ['anastasya','아나스타샤','cryo','bow',5,'main/sub','atk',130,1,'EQ',1],
+ ['danica','다니카','electro','claymore',5,'sup/sub','atk',160,0,'EQ',1],
 ];
 const PERF_NAMU = {
   'traveler-pyro':55, 'traveler-hydro':20, 'traveler-anemo':30, 'traveler-electro':30, 'traveler-dendro':52, 'traveler-cryo':70, 'traveler-geo':25,
@@ -143,6 +146,7 @@ const PERF_NAMU = {
   collei:35, tighnari:50, nahida:88, yaoyao:45, alhaitham:68, kaveh:35, baizhu:68, kirara:55, emilie:70, kinich:65, lauma:88, nefer:85,
   kaeya:35, chongyun:40, qiqi:50, diona:55, ganyu:62, rosaria:45, eula:35, ayaka:62, aloy:10, shenhe:65, layla:55, mika:40, freminet:40, wriothesley:72, charlotte:45, citlali:85, escoffier:88, skirk:90, roen:80, sandrone:82, odette:85,
   ningguang:40, noelle:40, zhongli:72, albedo:60, gorou:50, itto:55, yunjin:55, navia:68, chiori:45, kachina:30, xilonen:88, illuga:60, zibai:82, linnea:85,
+  anastasya:null, danica:null,
 };
 const GG = {
   'traveler-pyro':'B', 'traveler-hydro':'D', 'traveler-anemo':'D', 'traveler-electro':'C', 'traveler-dendro':'B', 'traveler-cryo':'SS', 'traveler-geo':'D',
@@ -217,7 +221,8 @@ const GG_ROLE_C6 = {
 
 // 직전 티어표(순위·점수 변동 표시용). 매주 업데이트에서 GG가 바뀌면 바뀌기 전 GG를 tier로 옮기고 v·at을 그 표의 버전·날짜로 고침
 // PERF_NAMU(나무위키 점수)를 바꿀 때는 바뀌기 전 값을 namu: { id: 점수 }로 함께 남김(바뀐 캐릭터만 넣어도 됨)
-const GG_NOW = { v: '7.2', at: '2026-11-04' };
+// 2026-12-16 확인: GamsGo 글이 11-10에 고쳐졌으나 세 표의 등급은 11-04판과 같아 GG_PREV(7.1)는 그대로 두고 날짜만 고침
+const GG_NOW = { v: '7.2', at: '2026-11-10' };
 const GG_PREV = { v: '7.1', at: '2026-09-23', tier: {
   'traveler-pyro':'B', 'traveler-hydro':'D', 'traveler-anemo':'D', 'traveler-electro':'C', 'traveler-dendro':'B', 'traveler-cryo':'SS', 'traveler-geo':'D',
   amber:'D', xiangling:'A+', bennett:'S', diluc:'C', klee:'A', xinyan:'D', hutao:'B', yanfei:'D', yoimiya:'C', thoma:'B', dehya:'B', lyney:'B', chevreuse:'S', gaming:'B', arlecchino:'A', mavuika:'SS', durin:'S', nicole:'SS',
@@ -267,7 +272,7 @@ const ICON = {
   qiqi:'Qiqi', aloy:'Aloy', freminet:'Freminet', kachina:'Kachina', lanyan:'Lanyan', mizuki:'Mizuki', ifa:'Ifa', dahlia:'Dahlia', aino:'Aino',
   ineffa:'Ineffa', flins:'Flins', lauma:'Lauma', nefer:'Nefer', durin:'Durin', nicole:'Nicole', columbina:'Columbina', vodyanitsa:'Vodyanitsa',
   jahoda:'Jahoda', barca:'Varka', prune:'Prune', vesna:'Vesna', alyosha:'Alyosha', roen:'Lohen', sandrone:'MarionetteNew', odette:'Odette',
-  illuga:'Illuga', zibai:'Zibai', linnea:'Linnea', mitya:'Mitya', valery:'Valeriy',
+  illuga:'Illuga', zibai:'Zibai', linnea:'Linnea', mitya:'Mitya', valery:'Valeriy', anastasya:'Anastasya', danica:'Danica',
 };
 GP.iconUrl = id => { const n = ICON[id] || (id.startsWith('traveler') ? 'PlayerGirl' : null); return n ? `https://enka.network/ui/UI_AvatarIcon_${n}.png` : null; };
 

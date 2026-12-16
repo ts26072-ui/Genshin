@@ -504,7 +504,7 @@ html.embed body { background: transparent !important; padding: 0 !important; min
 html.embed .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
 html.embed .vp { margin: 0; }
 </style>
-<script src="shell.js?v=20261211"></script>
+<script src="shell.js?v=20261216"></script>
 <div class="wrap">
   <header class="top">
     <div>
@@ -686,12 +686,12 @@ html.embed .vp { margin: 0; }
   </div>
 </dialog>
 
-<script src="wfit.js?v=20261211"></script>
-<script src="builds.js?v=20261211"></script>
-<script src="weapons.js?v=20261211"></script>
-<script src="rot.js?v=20261211"></script>
-<script src="names.js?v=20261211"></script>
-<script src="account.js?v=20261211"></script>
+<script src="wfit.js?v=20261216"></script>
+<script src="builds.js?v=20261216"></script>
+<script src="weapons.js?v=20261216"></script>
+<script src="rot.js?v=20261216"></script>
+<script src="names.js?v=20261216"></script>
+<script src="account.js?v=20261216"></script>
 <script>
 // ───────── 데이터 ─────────
 const EL = { pyro:'불', hydro:'물', anemo:'바람', electro:'번개', dendro:'풀', cryo:'얼음', geo:'바위' };
@@ -840,10 +840,13 @@ const RAW = [
  ['illuga','일루가','geo','polearm',4,'sup','em',160,0,'EQ'],
  ['zibai','자백','geo','sword',5,'main','def',130,1,'EQ'],
  ['linnea','린네아','geo','bow',5,'sup/heal','def',160,1,'EQ'],
+ // 7.3 신캐(2026-12-16 출시) — genshin-db·티어표·나무위키 평가에 아직 없어 역할·원충·핵심 특성은 출시 직후 빌드 가이드 기준 추정
+ ['anastasya','아나스타샤','cryo','bow',5,'main/sub','atk',130,1,'EQ',1],
+ ['danica','다니카','electro','claymore',5,'sup/sub','atk',160,0,'EQ',1],
 ];
 // 캐릭터 성능 점수(0~100)는 두 출처를 섞어서 만든다.
 // 1) PERF_NAMU: 나무위키 각 캐릭터 문서 '평가' 항목(2026년 10월 열람, 미탸·발레리는 11월)의 장단점과 총평을 읽고 매긴 값. null = 평가 문서 없음
-// 2) GG: GamsGo 원신 7.2 종합 티어표(2026-11-04) — 메인/서브/서포터 칸 중 가장 높은 등급
+// 2) GG: GamsGo 원신 7.2 종합 티어표(2026-11-10) — 메인/서브/서포터 칸 중 가장 높은 등급
 // 최종 = 티어표 등급 점수와 나무위키 점수의 평균(그 등급 칸 안으로 묶음). 한쪽만 있으면 그 값
 const PERF_NAMU = {
   'traveler-pyro':55, 'traveler-hydro':20, 'traveler-anemo':30, 'traveler-electro':30, 'traveler-dendro':52, 'traveler-cryo':70, 'traveler-geo':25,
@@ -854,6 +857,7 @@ const PERF_NAMU = {
   collei:35, tighnari:50, nahida:88, yaoyao:45, alhaitham:68, kaveh:35, baizhu:68, kirara:55, emilie:70, kinich:65, lauma:88, nefer:85,
   kaeya:35, chongyun:40, qiqi:50, diona:55, ganyu:62, rosaria:45, eula:35, ayaka:62, aloy:10, shenhe:65, layla:55, mika:40, freminet:40, wriothesley:72, charlotte:45, citlali:85, escoffier:88, skirk:90, roen:80, sandrone:82, odette:85,
   ningguang:40, noelle:40, zhongli:72, albedo:60, gorou:50, itto:55, yunjin:55, navia:68, chiori:45, kachina:30, xilonen:88, illuga:60, zibai:82, linnea:85,
+  anastasya:null, danica:null,
 };
 const GG = {
   'traveler-pyro':'B', 'traveler-hydro':'D', 'traveler-anemo':'D', 'traveler-electro':'C', 'traveler-dendro':'B', 'traveler-cryo':'SS', 'traveler-geo':'D',
@@ -986,7 +990,7 @@ const ICON = {
   qiqi:'Qiqi', aloy:'Aloy', freminet:'Freminet', kachina:'Kachina', lanyan:'Lanyan', mizuki:'Mizuki', ifa:'Ifa', dahlia:'Dahlia', aino:'Aino',
   ineffa:'Ineffa', flins:'Flins', lauma:'Lauma', nefer:'Nefer', durin:'Durin', nicole:'Nicole', columbina:'Columbina', vodyanitsa:'Vodyanitsa',
   jahoda:'Jahoda', barca:'Varka', prune:'Prune', vesna:'Vesna', alyosha:'Alyosha', roen:'Lohen', sandrone:'MarionetteNew', odette:'Odette',
-  illuga:'Illuga', zibai:'Zibai', linnea:'Linnea', mitya:'Mitya', valery:'Valeriy',
+  illuga:'Illuga', zibai:'Zibai', linnea:'Linnea', mitya:'Mitya', valery:'Valeriy', anastasya:'Anastasya', danica:'Danica',
 };
 // 캐릭터 아이콘: 게임 파일의 공식 아이콘(enka.network 제공, © HoYoverse). 여행자는 공용 아이콘, 아이콘이 없거나 못 불러오면 원소 색 원
 const iconUrl = id => { const n = ICON[id] || (id.startsWith('traveler') ? 'PlayerGirl' : null); return n ? `https://enka.network/ui/UI_AvatarIcon_${n}.png` : null; };
@@ -1925,7 +1929,7 @@ function rosterGrid(roster, editable) {
 }
 
 // ───────── 메타 파티 실측 딜량 ─────────
-// genshin.im 'Measured Team DPS' (원신 7.2, 2026-12-10 갱신판): 허수아비 대상 3~6사이클 실측, 돌파·무기 조건은 미표기.
+// genshin.im 'Measured Team DPS' (원신 7.2, 2026-12-15 갱신판 — 12-10판과 숫자 같음): 허수아비 대상 3~6사이클 실측, 돌파·무기 조건은 미표기.
 // [팀 DPS, 출처 표기, 멤버(첫째가 메인)] — est: 출처에서 '추정치'로 표시 / vesna·mizuki·얼음 여행자는 출처에 멤버가 없어 다른 자료의 대표 조합을 붙임
 // wanderer는 10-22 갱신판부터 멤버가 빠져 직전 genshin.im 표의 조합을, 12-10판에 새로 실린 ayaka·ningguang·lynette·kokomi·heizou·freminet·불 여행자는 멤버가 없어 genshin.im 캐릭터 페이지 '추천 파티' 첫 조합을, mitya는 출처에 멤버가 없어 나무위키 운용 문단의 대표 교대 조합을 붙임
 const META = [
@@ -2408,15 +2412,12 @@ $('#a-wl').addEventListener('change', () => { const v = $('#a-wl').value; S.wl =
 
 // ───────── 픽업 일정 · AI 상담 ─────────
 // 픽업 일정(매주 업데이트에서 갱신). st: live 진행 중 | official 공식 발표 | leak 유출·추정(확정 아님)
-const BANNERS_AT = '2026-12-11';
+const BANNERS_AT = '2026-12-16';
 const BANNERS = [
-  { v: '7.2 후반', from: '2026-11-24', to: '2026-12-15', st: 'live', five: ['zibai', 'linnea'], four: ['illuga', 'aino', 'ningguang'], weapons: ['신월의 달빛', '서리 맺힌 금빛 가지'],
-    chron: { n: '「불꽃에 새긴 이름」 묶음 기원(나타)', five: ['varesa', 'chasca', 'xilonen', 'mualani', 'kinich'], weapons: ['빛나는 마음', '붉은 깃 별독수리', '바위산을 맴도는 노래', '서핑 타임', '산왕의 엄니'] },
-    note: 'HoYoLAB 공식 「7.2 버전 이벤트 기원 알림 제2회」(11월 19일) 기준. 세 기원 모두 11월 24일 19:00~12월 15일 15:59. 무기 기원 4성은 휴대용 체인톱·거리 측정기·제례검·페보니우스 장창·소심, 묶음 기원 4성 캐릭터는 이파·얀사·올로룬·카치나' },
-  { v: '7.3 전반', from: '2026-12-16', to: '2027-01-05', st: 'official', five: [], four: [], names: ['아나스타샤(5성 얼음·활)', '다니카(5성 번개·양손검)'], weapons: ['은빛 백야', '봄의 파도'],
-    note: '12월 4일 7.3 특별 방송과 HoYoLAB 공식 소개 기준: 「극야의 첫 여명」 아나스타샤, 「별을 섬기는 자」 다니카(12월 16일 7.3 업데이트 후). 무기 기원 「신의 주조」는 신규 5성 활 은빛 백야·양손검 봄의 파도(12/8 신규 무기 안내). 4성 캐릭터·무기와 끝나는 시각은 아직 미발표(종료 1월 5일은 3주 주기 추정). 두 캐릭터는 genshin-db에 아직 없어 파티 계산에는 업데이트 뒤 넣음' },
+  { v: '7.3 전반', from: '2026-12-16', to: '2027-01-05', st: 'live', five: ['anastasya', 'danica'], four: ['alyosha', 'layla', 'sucrose'], weapons: ['은빛 백야', '봄의 파도', '용의 포효', '빗물 베기', '페보니우스 장창', '제례의 악장', '산들바람 활'],
+    note: '12월 16일 7.3 업데이트와 함께 시작: 「극야의 첫 여명」 아나스타샤, 「별을 섬기는 자」 다니카. 두 기원 4성은 알료샤·레일라·설탕(나무위키·game8·genshin-build 일치). 무기 기원 「신의 주조」는 은빛 백야·봄의 파도, 4성 용의 포효·빗물 베기·페보니우스 장창·제례의 악장·산들바람 활(나무위키 기원 표). 종료는 1월 5일(여러 기사 일치, 시각은 공지 확인 못 함). 두 캐릭터는 genshin-db에 아직 없어 도감·재료 자료는 빠져 있음' },
   { v: '7.3 후반', from: '2027-01-05', to: '2027-01-26', st: 'official', five: ['barca', 'nicole'], four: [], note: '7.3 특별 방송에서 바르카·니콜 복각 공개(여러 기사에서 확인, HoYoLAB 기원 공지는 아직). 방송 전 산드로네·로엔 복각 유출은 빗나감. 4성·무기는 미발표, 날짜는 3주 주기 추정' },
-  { v: '7.4', from: '2027-01-27', to: null, st: 'leak', five: ['zhongli', 'xianyun'], four: [], names: ['리월 신규 5성(불 원소 서포터)', '신규 4성(풀 원소)'], note: '해등절 버전 예측(1월 27일~3월 9일쯤): 전반 리월 불 원소 5성 서포터(활·창 유출 엇갈림) + 종려 복각, 후반 한운 복각, 신규 4성 풀 원소. 신캐 이름은 핑모·칭핑설과 윈옌설이 엇갈림. 리월 캐릭터 강화(종려·소·감우·각청 등)와 리월 집록 기원 예측도 있음. 모두 유출·예측' },
+  { v: '7.4', from: '2027-01-27', to: null, st: 'leak', five: ['zhongli', 'xianyun'], four: [], names: ['리월 신규 5성(불 원소 서포터)', '신규 4성(풀 원소)'], note: '해등절 버전 예측(1월 27일~3월 9일쯤): 전반 리월 불 원소 5성 서포터(활·창 유출 엇갈림) + 종려 복각, 후반 한운 복각, 신규 4성 풀 원소. 12월 14일 유출은 핑 할멈·청평이 함께 전반에 나온다고 함(나무위키에 청평 문서가 생김). 4성을 물 장병기로 보는 유출도 있어 엇갈림. 리월 캐릭터 강화(종려·소·감우·각청 등)와 리월 집록 기원 예측도 있음. 모두 유출·예측' },
   { v: '7.5', from: '2027-03-10', to: null, st: 'leak', five: [], four: [], names: ['노이(유출)'], note: '7.5 대표 신캐로 노이 유출(풀 한손검 설과 바람 서포터 설이 엇갈림). 날짜는 42일 주기 추정. 나타 캐릭터 복각 예측도 있으나 근거 약함' },
 ];
 const BN_ST = { live: '진행 중', official: '공식', leak: '유출 · 추정' };
