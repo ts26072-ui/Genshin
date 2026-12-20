@@ -133,9 +133,9 @@ const RAW = [
  ['illuga','일루가','geo','polearm',4,'sup','em',160,0,'EQ'],
  ['zibai','자백','geo','sword',5,'main','def',130,1,'EQ'],
  ['linnea','린네아','geo','bow',5,'sup/heal','def',160,1,'EQ'],
- // 7.3 신캐(2026-12-16 출시) — genshin-db·티어표·나무위키 평가에 아직 없어 역할·원충·핵심 특성은 출시 직후 빌드 가이드 기준 추정
- ['anastasya','아나스타샤','cryo','bow',5,'main/sub','atk',130,1,'EQ',1],
- ['danica','다니카','electro','claymore',5,'sup/sub','atk',160,0,'EQ',1],
+ // 7.3 신캐(2026-12-16 출시) — 역할은 나무위키 평가(아나스타샤 온·오프필드 겸용, 다니카 오프필드 보호막 서포터), 원충·핵심 특성은 genshin-builds 첫 빌드 기준
+ ['anastasya','아나스타샤','cryo','bow',5,'main/sub','atk',130,1,'EQ'],
+ ['danica','다니카','electro','claymore',5,'sup/shield','atk',160,0,'EN'],
 ];
 const PERF_NAMU = {
   'traveler-pyro':55, 'traveler-hydro':20, 'traveler-anemo':30, 'traveler-electro':30, 'traveler-dendro':52, 'traveler-cryo':70, 'traveler-geo':25,
@@ -146,27 +146,27 @@ const PERF_NAMU = {
   collei:35, tighnari:50, nahida:88, yaoyao:45, alhaitham:68, kaveh:35, baizhu:68, kirara:55, emilie:70, kinich:65, lauma:88, nefer:85,
   kaeya:35, chongyun:40, qiqi:50, diona:55, ganyu:62, rosaria:45, eula:35, ayaka:62, aloy:10, shenhe:65, layla:55, mika:40, freminet:40, wriothesley:72, charlotte:45, citlali:85, escoffier:88, skirk:90, roen:80, sandrone:82, odette:85,
   ningguang:40, noelle:40, zhongli:72, albedo:60, gorou:50, itto:55, yunjin:55, navia:68, chiori:45, kachina:30, xilonen:88, illuga:60, zibai:82, linnea:85,
-  anastasya:null, danica:null,
+  anastasya:92, danica:80,
 };
 const GG = {
   'traveler-pyro':'B', 'traveler-hydro':'D', 'traveler-anemo':'D', 'traveler-electro':'C', 'traveler-dendro':'B', 'traveler-cryo':'SS', 'traveler-geo':'D',
-  amber:'D', xiangling:'A+', bennett:'SS', diluc:'C', klee:'A', xinyan:'D', hutao:'B', yanfei:'D', yoimiya:'C', thoma:'B', dehya:'B', lyney:'B', chevreuse:'S', gaming:'B', arlecchino:'A', mavuika:'SS', durin:'S', nicole:'SS',
+  amber:'D', xiangling:'A+', bennett:'S', diluc:'C', klee:'A', xinyan:'D', hutao:'B', yanfei:'D', yoimiya:'C', thoma:'B', dehya:'B', lyney:'B', chevreuse:'S', gaming:'B', arlecchino:'A', mavuika:'S', durin:'S', nicole:'SS',
   barbara:'C', xingqiu:'A+', mona:'A+', tartaglia:'B', kokomi:'A', ayato:'C', yelan:'A+', candace:'C', nilou:'A', neuvillette:'A', furina:'S', sigewinne:'B', mualani:'A+', dahlia:'C', aino:'A', columbina:'SS', vodyanitsa:'S',
-  sucrose:'SS', jean:'A', venti:'A+', xiao:'B', kazuha:'A+', sayu:'C', heizou:'D', faruzan:'S', wanderer:'B', lynette:'B', xianyun:'A', chasca:'A+', lanyan:'A', mizuki:'SS', ifa:'C', jahoda:'A', barca:'S', prune:'A+', vesna:'SS',
-  lisa:'C', razor:'B', beidou:'B', fischl:'S', keqing:'C', sara:'B', raiden:'A', yae:'SS', shinobu:'A', dori:'C', cyno:'SS', sethos:'C', clorinde:'B', ororon:'A', iansan:'SS', varesa:'A+', ineffa:'SS', flins:'SS', alyosha:'S',
-  collei:'B', tighnari:'C', nahida:'A+', yaoyao:'A', alhaitham:'B', kaveh:'D', baizhu:'A', kirara:'A', emilie:'A+', kinich:'A+', lauma:'SS', nefer:'SS',
-  kaeya:'B', chongyun:'C', qiqi:'S', diona:'A', ganyu:'B', rosaria:'A', eula:'C', ayaka:'A', aloy:'D', shenhe:'A+', layla:'A', mika:'C', freminet:'D', wriothesley:'SS', charlotte:'A', citlali:'SS', escoffier:'S', skirk:'S', roen:'A+', sandrone:'SS', odette:'SS',
-  ningguang:'D', noelle:'C', zhongli:'A', albedo:'A+', gorou:'A', itto:'C', yunjin:'B', navia:'B', chiori:'A', kachina:'C', xilonen:'S', illuga:'A+', zibai:'SS', linnea:'SS',
-  mitya:'SS', valery:'S',
+  sucrose:'SS', jean:'A', venti:'A+', xiao:'B', kazuha:'A+', sayu:'C', heizou:'D', faruzan:'S', wanderer:'B', lynette:'B', xianyun:'A', chasca:'A+', lanyan:'A', mizuki:'S', ifa:'C', jahoda:'A', barca:'S', prune:'A+', vesna:'SS',
+  lisa:'C', razor:'B', beidou:'B', fischl:'S', keqing:'C', sara:'B', raiden:'A', yae:'SS', shinobu:'A', dori:'C', cyno:'SS', sethos:'C', clorinde:'B', ororon:'A', iansan:'S', varesa:'A+', ineffa:'SS', flins:'S', alyosha:'S',
+  collei:'B', tighnari:'C', nahida:'A+', yaoyao:'A', alhaitham:'B', kaveh:'D', baizhu:'A', kirara:'A', emilie:'A+', kinich:'A+', lauma:'S', nefer:'S',
+  kaeya:'B', chongyun:'C', qiqi:'S', diona:'A', ganyu:'B', rosaria:'A', eula:'C', ayaka:'A', aloy:'D', shenhe:'A+', layla:'A', mika:'C', freminet:'D', wriothesley:'SS', charlotte:'A', citlali:'S', escoffier:'S', skirk:'S', roen:'A+', sandrone:'SS', odette:'SS',
+  ningguang:'D', noelle:'C', zhongli:'A', albedo:'A+', gorou:'A', itto:'C', yunjin:'B', navia:'B', chiori:'A', kachina:'C', xilonen:'A+', illuga:'A+', zibai:'S', linnea:'S',
+  mitya:'SS', valery:'S', anastasya:'SS', danica:'SS',
 };
 const GG_SCORE = { SS: 92, S: 84, 'A+': 76, A: 68, B: 56, C: 44, D: 30 };
-// GamsGo 7.2 종합 티어표의 역할별 등급 '메인/서브/서포터'(- = 그 칸에 없음). 티어표 페이지가 한 캐릭터를 여러 칸에 나눠 보여 줄 때 씀
+// GamsGo 7.3 종합 티어표의 역할별 등급 '메인/서브/서포터'(- = 그 칸에 없음). 티어표 페이지가 한 캐릭터를 여러 칸에 나눠 보여 줄 때 씀
 const GG_ROLE = {
-  sandrone:'SS/-/-', odette:'-/SS/SS', mitya:'SS/-/SS', yae:'-/SS/-', columbina:'-/SS/SS', vesna:'SS/-/-', 'traveler-cryo':'SS/-/-', ineffa:'-/SS/SS',
-  linnea:'-/SS/SS', wriothesley:'SS/-/-', lauma:'-/SS/SS', cyno:'SS/-/-', nicole:'-/-/SS', mizuki:'SS/-/B', bennett:'-/-/SS', zibai:'SS/-/-',
-  iansan:'-/-/SS', mavuika:'SS/S/-', citlali:'-/-/SS', nefer:'SS/-/-', flins:'SS/-/-', sucrose:'-/A/SS', skirk:'S/-/-', durin:'-/S/-',
+  anastasya:'SS/SS/SS', sandrone:'SS/-/-', odette:'-/SS/SS', danica:'S/-/SS', mitya:'SS/-/SS', yae:'-/SS/-', columbina:'-/SS/SS', vesna:'SS/-/-', 'traveler-cryo':'SS/-/-', ineffa:'-/SS/SS',
+  wriothesley:'SS/-/-', cyno:'SS/-/-', nicole:'-/-/SS', sucrose:'-/A/SS', linnea:'-/S/S', mizuki:'S/-/B', lauma:'-/S/S', zibai:'S/-/-', bennett:'-/-/S',
+  iansan:'-/-/S', mavuika:'S/S/-', citlali:'-/-/S', nefer:'S/-/-', flins:'S/-/-', skirk:'S/-/-', durin:'-/S/-',
   vodyanitsa:'-/-/S', barca:'S/-/-', alyosha:'-/-/S', furina:'-/S/S', valery:'-/-/S', escoffier:'-/S/S', qiqi:'-/-/S', fischl:'-/S/-',
-  chevreuse:'-/-/S', xilonen:'-/-/S', faruzan:'-/-/S', mualani:'A+/-/-', venti:'A/A+/-', nahida:'-/A+/A+', varesa:'A+/-/-', prune:'-/A/A+',
+  chevreuse:'-/-/S', xilonen:'-/-/A+', faruzan:'-/-/S', mualani:'A+/-/-', venti:'A/A+/-', nahida:'-/A+/A+', varesa:'A+/-/-', prune:'-/A/A+',
   chasca:'A+/-/-', emilie:'-/A+/-', mona:'-/A/A+', roen:'A+/-/-', yelan:'-/A+/-', illuga:'-/-/A+', kinich:'A+/-/-', xingqiu:'-/A+/-', kazuha:'-/-/A+',
   xiangling:'-/A+/-', shenhe:'-/-/A+', albedo:'-/A+/-', arlecchino:'A/-/-', raiden:'B/A/-', xianyun:'-/-/A', neuvillette:'A/-/-', nilou:'-/A/-',
   baizhu:'-/-/A', klee:'A/-/-', shinobu:'-/A/A', zhongli:'-/-/A', ayaka:'A/-/-', ororon:'-/A/-', jean:'-/-/A', aino:'-/A/-', lanyan:'-/-/A',
@@ -179,12 +179,12 @@ const GG_ROLE = {
   eula:'C/-/-', yanfei:'D/-/-', xinyan:'D/D/D', heizou:'D/-/-', 'traveler-geo':'-/D/-', kaveh:'D/-/-', amber:'-/D/-', freminet:'D/-/-',
   'traveler-anemo':'-/D/-', ningguang:'D/-/-', 'traveler-hydro':'-/D/-', aloy:'D/-/-',
 };
-// GamsGo 7.2 명함(C0) 티어표의 역할별 등급 '메인/서브/서포터'
+// GamsGo 7.3 명함(C0) 티어표의 역할별 등급 '메인/서브/서포터'
 const GG_ROLE_C0 = {
-  sandrone:'SS/-/-', odette:'-/SS/SS', mitya:'SS/-/SS', columbina:'-/SS/SS', vesna:'SS/-/-', ineffa:'-/SS/SS', 'traveler-cryo':'SS/-/-',
-  lauma:'-/SS/SS', zibai:'SS/-/-', linnea:'-/SS/SS', nicole:'-/-/SS', mavuika:'SS/S/-', yae:'-/SS/-', nefer:'SS/-/-', bennett:'-/-/SS', flins:'SS/-/-',
-  iansan:'-/-/SS', citlali:'-/-/SS', wriothesley:'S/-/-', vodyanitsa:'-/-/S', cyno:'S/-/-', furina:'-/S/S', qiqi:'-/-/S', mizuki:'S/-/C',
-  escoffier:'-/S/S', skirk:'S/-/-', durin:'-/S/-', xilonen:'-/-/S', barca:'S/-/-', sucrose:'-/A/S', chevreuse:'-/-/S', mualani:'A+/-/-',
+  anastasya:'SS/SS/SS', sandrone:'SS/-/-', odette:'-/SS/SS', danica:'S/-/SS', mitya:'SS/-/SS', columbina:'-/SS/SS', vesna:'SS/-/-', ineffa:'-/SS/SS', 'traveler-cryo':'SS/-/-',
+  yae:'-/SS/-', nicole:'-/-/SS', lauma:'-/S/S', zibai:'S/-/-', linnea:'-/S/S', mavuika:'S/S/-', nefer:'S/-/-', bennett:'-/-/S', flins:'S/-/-',
+  iansan:'-/-/S', citlali:'-/-/S', wriothesley:'S/-/-', vodyanitsa:'-/-/S', cyno:'S/-/-', furina:'-/S/S', qiqi:'-/-/S', mizuki:'S/-/C',
+  escoffier:'-/S/S', skirk:'S/-/-', durin:'-/S/-', xilonen:'-/-/A+', barca:'S/-/-', sucrose:'-/A/S', chevreuse:'-/-/S', mualani:'A+/-/-',
   yelan:'-/A+/-', nahida:'-/A+/A+', varesa:'A+/-/-', fischl:'-/A+/-', mona:'-/A/A+', chasca:'A+/-/-', kazuha:'-/-/A+', roen:'A+/-/-', albedo:'-/A+/-',
   xianyun:'-/-/A+', kinich:'A+/-/-', emilie:'-/A+/-', baizhu:'-/-/A+', xingqiu:'-/A+/-', zhongli:'-/-/A+', xiangling:'-/A+/-', shenhe:'-/-/A+',
   venti:'A/A+/-', arlecchino:'A/-/-', raiden:'B/A/-', prune:'-/A/A', neuvillette:'A/-/-', nilou:'-/A/-', alyosha:'-/-/A', klee:'A/-/-',
@@ -199,11 +199,11 @@ const GG_ROLE_C0 = {
   'traveler-electro':'-/-/D', ningguang:'D/-/-', 'traveler-hydro':'-/D/-', aloy:'D/-/-',
 };
 
-// GamsGo 7.2 풀돌(C6) 티어표의 역할별 등급 '메인/서브/서포터'
+// GamsGo 7.3 풀돌(C6) 티어표의 역할별 등급 '메인/서브/서포터'
 const GG_ROLE_C6 = {
-  sandrone:'SS/-/-', odette:'-/SS/SS', nicole:'-/-/SS', mitya:'SS/-/SS', columbina:'-/SS/SS', vesna:'SS/-/-', furina:'A+/SS/SS', zibai:'SS/-/-',
+  anastasya:'SS/SS/SS', danica:'S/-/SS', sandrone:'SS/-/-', odette:'-/SS/SS', nicole:'-/-/SS', mitya:'SS/-/SS', columbina:'-/SS/SS', vesna:'SS/-/-', furina:'A+/SS/SS', zibai:'SS/-/-',
   durin:'-/SS/-', mavuika:'SS/SS/S', vodyanitsa:'-/-/SS', mualani:'SS/-/-', yae:'-/SS/-', chasca:'SS/-/-', citlali:'-/-/SS', skirk:'SS/-/-',
-  lauma:'-/S/SS', flins:'SS/-/-', linnea:'-/S/SS', nefer:'SS/-/-', ineffa:'-/S/SS', 'traveler-cryo':'SS/-/-', xilonen:'-/-/SS', wriothesley:'SS/-/-',
+  lauma:'-/S/S', flins:'SS/-/-', linnea:'-/S/SS', nefer:'SS/-/-', ineffa:'-/S/SS', 'traveler-cryo':'SS/-/-', xilonen:'-/-/S', wriothesley:'SS/-/-',
   escoffier:'-/S/SS', cyno:'SS/-/-', barca:'S/-/-', nahida:'-/S/S', neuvillette:'S/-/-', bennett:'-/-/S', arlecchino:'S/-/-', iansan:'-/-/S',
   mizuki:'S/-/B', prune:'-/A+/S', navia:'S/-/-', yelan:'A+/S/-', sucrose:'-/A/S', varesa:'S/-/-', qiqi:'-/-/S', roen:'S/-/-', fischl:'-/S/-',
   chevreuse:'-/-/S', emilie:'-/S/-', kazuha:'-/-/S', albedo:'-/S/-', alyosha:'-/-/S', valery:'-/-/S', shenhe:'-/-/S', chiori:'A+/A/-', nilou:'-/A+/-',
@@ -221,17 +221,18 @@ const GG_ROLE_C6 = {
 
 // 직전 티어표(순위·점수 변동 표시용). 매주 업데이트에서 GG가 바뀌면 바뀌기 전 GG를 tier로 옮기고 v·at을 그 표의 버전·날짜로 고침
 // PERF_NAMU(나무위키 점수)를 바꿀 때는 바뀌기 전 값을 namu: { id: 점수 }로 함께 남김(바뀐 캐릭터만 넣어도 됨)
-// 2026-12-16 확인: GamsGo 글이 11-10에 고쳐졌으나 세 표의 등급은 11-04판과 같아 GG_PREV(7.1)는 그대로 두고 날짜만 고침
-const GG_NOW = { v: '7.2', at: '2026-11-10' };
-const GG_PREV = { v: '7.1', at: '2026-09-23', tier: {
+// 2026-12-21: GamsGo 7.3판(12-17)으로 갱신 — 직전 7.2판(11-10) 등급을 tier로 옮기고 namu는 비움
+const GG_NOW = { v: '7.3', at: '2026-12-17' };
+const GG_PREV = { v: '7.2', at: '2026-11-10', namu: {}, tier: {
   'traveler-pyro':'B', 'traveler-hydro':'D', 'traveler-anemo':'D', 'traveler-electro':'C', 'traveler-dendro':'B', 'traveler-cryo':'SS', 'traveler-geo':'D',
-  amber:'D', xiangling:'A+', bennett:'S', diluc:'C', klee:'A', xinyan:'D', hutao:'B', yanfei:'D', yoimiya:'C', thoma:'B', dehya:'B', lyney:'B', chevreuse:'S', gaming:'B', arlecchino:'A', mavuika:'SS', durin:'S', nicole:'SS',
+  amber:'D', xiangling:'A+', bennett:'SS', diluc:'C', klee:'A', xinyan:'D', hutao:'B', yanfei:'D', yoimiya:'C', thoma:'B', dehya:'B', lyney:'B', chevreuse:'S', gaming:'B', arlecchino:'A', mavuika:'SS', durin:'S', nicole:'SS',
   barbara:'C', xingqiu:'A+', mona:'A+', tartaglia:'B', kokomi:'A', ayato:'C', yelan:'A+', candace:'C', nilou:'A', neuvillette:'A', furina:'S', sigewinne:'B', mualani:'A+', dahlia:'C', aino:'A', columbina:'SS', vodyanitsa:'S',
-  sucrose:'SS', jean:'A', venti:'A+', xiao:'B', kazuha:'A+', sayu:'C', heizou:'D', faruzan:'A', wanderer:'B', lynette:'B', xianyun:'A', chasca:'A+', lanyan:'A', mizuki:'S', ifa:'C', jahoda:'A', barca:'S', prune:'A+', vesna:'SS',
+  sucrose:'SS', jean:'A', venti:'A+', xiao:'B', kazuha:'A+', sayu:'C', heizou:'D', faruzan:'S', wanderer:'B', lynette:'B', xianyun:'A', chasca:'A+', lanyan:'A', mizuki:'SS', ifa:'C', jahoda:'A', barca:'S', prune:'A+', vesna:'SS',
   lisa:'C', razor:'B', beidou:'B', fischl:'S', keqing:'C', sara:'B', raiden:'A', yae:'SS', shinobu:'A', dori:'C', cyno:'SS', sethos:'C', clorinde:'B', ororon:'A', iansan:'SS', varesa:'A+', ineffa:'SS', flins:'SS', alyosha:'S',
   collei:'B', tighnari:'C', nahida:'A+', yaoyao:'A', alhaitham:'B', kaveh:'D', baizhu:'A', kirara:'A', emilie:'A+', kinich:'A+', lauma:'SS', nefer:'SS',
-  kaeya:'B', chongyun:'C', qiqi:'S', diona:'A', ganyu:'B', rosaria:'A', eula:'C', ayaka:'B', aloy:'D', shenhe:'A+', layla:'A', mika:'C', freminet:'D', wriothesley:'S', charlotte:'A', citlali:'SS', escoffier:'S', skirk:'S', roen:'A+', sandrone:'SS', odette:'SS',
+  kaeya:'B', chongyun:'C', qiqi:'S', diona:'A', ganyu:'B', rosaria:'A', eula:'C', ayaka:'A', aloy:'D', shenhe:'A+', layla:'A', mika:'C', freminet:'D', wriothesley:'SS', charlotte:'A', citlali:'SS', escoffier:'S', skirk:'S', roen:'A+', sandrone:'SS', odette:'SS',
   ningguang:'D', noelle:'C', zhongli:'A', albedo:'A+', gorou:'A', itto:'C', yunjin:'B', navia:'B', chiori:'A', kachina:'C', xilonen:'S', illuga:'A+', zibai:'SS', linnea:'SS',
+  mitya:'SS', valery:'S',
 } };
 // 두 점수의 평균. 단 그 등급 칸(위·아래 등급 점수의 가운데까지)을 넘지 않게 묶어서 아래 등급이 위 등급을 넘지 못함
 // 칸: SS 88~100 · S 80~87 · A+ 72~79 · A 62~71 · B 50~61 · C 37~49 · D 0~36 (예: 92와 92 → 92, 92와 85 → 89)
