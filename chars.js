@@ -275,6 +275,12 @@ const ICON = {
   jahoda:'Jahoda', barca:'Varka', prune:'Prune', vesna:'Vesna', alyosha:'Alyosha', roen:'Lohen', sandrone:'MarionetteNew', odette:'Odette',
   illuga:'Illuga', zibai:'Zibai', linnea:'Linnea', mitya:'Mitya', valery:'Valeriy', anastasya:'Anastasya', danica:'Danica',
 };
+// 반응 태그(dex/react.js를 함께 불러온 페이지에서만): 그 캐릭터 특성·운명의 자리 설명에 나오는 달·별 반응
+GP.rxOf = id => (typeof DEX_REACT !== 'undefined' && DEX_REACT[id]) || [];
+GP.rxList = () => typeof DEX_REACTS !== 'undefined' ? DEX_REACTS : [];
+// 반응 거르기 칩(전체 + 반응별 캐릭터 수). 누르면 data-rx로 고른 반응을 알려 줌
+GP.rxChips = () => `<button type="button" class="elchip rxchip" data-rx="">모든 반응</button>` + GP.rxList().map(r =>
+  `<button type="button" class="elchip rxchip" data-rx="${r}">${r} <span class="muted">${Object.keys(GP.DB).filter(id => GP.rxOf(id).includes(r)).length}</span></button>`).join('');
 GP.iconUrl = id => { const n = ICON[id] || (id.startsWith('traveler') ? 'PlayerGirl' : null); return n ? `https://enka.network/ui/UI_AvatarIcon_${n}.png` : null; };
 
 // ───────── 역할별 · 운명의 자리별 성능 ─────────

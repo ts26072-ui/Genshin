@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>티어표 · 원신 파티 감정소</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="common.css?v=20261221">
+<link rel="stylesheet" href="common.css?v=20261221b">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e1320">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -38,6 +38,8 @@
 .roles span[aria-current] { border-color: var(--gold); color: var(--gold); }
 .tt:hover .pic { outline: 2px solid var(--gold); outline-offset: 1px; }
 .empty-cell { color: var(--muted); font-size: 12px; align-self: center; }
+.rxrow { margin-top: -8px; }
+.rxchip .muted { font-size: 11.5px; }
 button.tt { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 /* 점수 창 */
 #dlg { width: min(400px, calc(100vw - 24px)); padding: 0; border-radius: 16px; }
@@ -101,7 +103,7 @@ button.tt { font: inherit; background: none; border: 0; padding: 0; cursor: poin
 </style>
 </head>
 <body>
-<script src="shell.js?v=20261221"></script>
+<script src="shell.js?v=20261221b"></script>
 <div class="wrap" style="max-width:1200px">
   <header class="top">
     <h1><span class="star">✦</span> 캐릭터 티어표</h1>
@@ -131,19 +133,21 @@ button.tt { font: inherit; background: none; border: 0; padding: 0; cursor: poin
     <label class="check" for="mine"><input type="checkbox" id="mine"> 내 캐릭터만 진하게</label>
     <span class="count" id="count"></span>
   </div>
+  <div class="filters rxrow"><span class="seg-l">반응</span><div class="elchips" id="rxs" role="group" aria-label="반응 거르기"></div></div>
   <div class="tgrid" id="tiers"></div>
   <dialog id="dlg" aria-label="캐릭터 점수"></dialog>
 
-  <p class="foot-note">점수 = 그 칸의 GamsGo 등급 점수(SS 92 · S 84 · A+ 76 · A 68 · B 56 · C 44 · D 30) 와 나무위키 각 캐릭터 문서의 '평가'를 읽고 매긴 점수의 평균입니다(예: 92와 92 → 92, 92와 85 → 89). 다만 그 등급 칸(SS 88~100 · S 80~87 · A+ 72~79 · A 62~71 · B 50~61 · C 37~49 · D 0~36) 안으로 묶어서 아래 등급 캐릭터가 위 등급을 넘지 못합니다. 행은 SS(88점 이상) · S와 A+(72) · A(62) · B(50) · C와 D(그 아래). 종합은 GamsGo 원신 7.3 종합 티어표, C0·C6은 같은 글의 명함(0돌)·풀돌(6돌) 티어표(2026년 12월 17일 수정판)를 그대로 쓰고, C1~C5는 두 표 사이를 운명의 자리 가치 곡선(5성 0 · 35 · 55 · 65 · 75 · 85 · 100%, 4성은 고르게)으로 채운 <b>추정</b>입니다. 포지션은 GamsGo 표의 메인 딜러·서브 딜러·서포터 칸(힐러·보호막은 서포터 칸)을 따르고, 한 캐릭터가 여러 칸에 있으면 가장 높은 칸이 아닌 타일에 '부'가 붙습니다. 점수·순위 변동은 직전 GamsGo 표(7.1, 2026년 9월 23일)로 같은 방식으로 계산한 점수와 비교합니다. 매주 목요일 자동 업데이트에서 갱신됩니다. 캐릭터 이미지 © HoYoverse (enka.network).</p>
+  <p class="foot-note">점수 = 그 칸의 GamsGo 등급 점수(SS 92 · S 84 · A+ 76 · A 68 · B 56 · C 44 · D 30) 와 나무위키 각 캐릭터 문서의 '평가'를 읽고 매긴 점수의 평균입니다(예: 92와 92 → 92, 92와 85 → 89). 다만 그 등급 칸(SS 88~100 · S 80~87 · A+ 72~79 · A 62~71 · B 50~61 · C 37~49 · D 0~36) 안으로 묶어서 아래 등급 캐릭터가 위 등급을 넘지 못합니다. 행은 SS(88점 이상) · S와 A+(72) · A(62) · B(50) · C와 D(그 아래). 종합은 GamsGo 원신 7.3 종합 티어표, C0·C6은 같은 글의 명함(0돌)·풀돌(6돌) 티어표(2026년 12월 17일 수정판)를 그대로 쓰고, C1~C5는 두 표 사이를 운명의 자리 가치 곡선(5성 0 · 35 · 55 · 65 · 75 · 85 · 100%, 4성은 고르게)으로 채운 <b>추정</b>입니다. 포지션은 GamsGo 표의 메인 딜러·서브 딜러·서포터 칸(힐러·보호막은 서포터 칸)을 따르고, 한 캐릭터가 여러 칸에 있으면 가장 높은 칸이 아닌 타일에 '부'가 붙습니다. 점수·순위 변동은 직전 GamsGo 표(7.2, 2026년 11월 10일)로 같은 방식으로 계산한 점수와 비교합니다. 매주 목요일 자동 업데이트에서 갱신됩니다. 캐릭터 이미지 © HoYoverse (enka.network).</p>
   <p class="foot-note">점선 테두리 = <b>역할 추정</b> 칸: 게임에서 그 역할도 맡지만(예: 미탸·헤이조 서브 딜러, 닐루 서포터) GamsGo 티어표에는 그 역할 평가가 없는 경우예요. 그 캐릭터의 가장 높은 칸보다 한 등급 아래로 추정해 넣었어요.</p>
 </div>
 
-<script src="chars.js?v=20261221"></script>
+<script src="chars.js?v=20261221b"></script>
+<script src="dex/react.js?v=20261221b"></script>
 <script>
 const $ = s => document.querySelector(s);
 const own = GP.roster();
 const PREF = GP.KEY + ':tier';
-let st = { el: '', mine: false, mode: 'all' };
+let st = { el: '', mine: false, mode: 'all', rx: '' };
 try { st = { ...st, ...JSON.parse(localStorage.getItem(PREF)) }; } catch (e) {}
 
 // 행 = GamsGo 등급 묶음(SS · S와 A+ · A · B · C와 D). 점수는 등급 칸 안으로 묶여 경계를 넘지 않음
@@ -157,6 +161,8 @@ const slots = d => GP.slotsAt(d.id, consOf(d.id));
 
 $('#els').innerHTML = `<button type="button" class="elchip" data-el="">전체</button>` + GP.ORDER.map(el => `<button type="button" class="elchip" data-el="${el}"><span class="dot" style="--c:var(--${el})"></span>${GP.EL[el]}</button>`).join('');
 $('#mine').disabled = !Object.keys(own).length;
+$('#rxs').innerHTML = GP.rxChips();
+if (st.rx && !GP.rxList().includes(st.rx)) st.rx = '';
 
 // 점수 화살표(▲▼ 점수 차)와 순위 화살표(↑↓ 계단 수)를 따로 붙임. 점수가 같아도 순위가 내려가면 빨간 ↓
 const chg = c => !c ? '' : c.isNew ? '<span class="chg new" title="새로 들어옴">N</span>'
@@ -189,6 +195,7 @@ function scoreCard(id, pos) {
       <button type="button" class="btn sm" data-close>닫기</button></div>
     <div class="big"><span class="grade" style="--tc:${row[1]}">${row[0]}</span>
       <div><div class="pts">${best.perf}<small> / 100점 · ${label}${best.xrole ? ' · 역할 추정' : best.est ? ' 추정' : ''}</small></div><div class="meta muted" style="font-size:12.5px">${posName(best.pos)} ${inPos.length}명 중 ${rank}위</div></div></div>
+    ${GP.rxOf(id).length ? `<p class="meta" style="margin:0">반응: ${GP.rxOf(id).map(r => `<b>${r}</b>`).join(' · ')} <span class="muted">(특성·운명의 자리 설명 기준)</span></p>` : ''}
     <div class="roles">${sls.map(x => `<span${x.pos === best.pos ? ' aria-current="true"' : ''}${x.xrole ? ' class="xr" title="GamsGo 티어표에는 이 역할 평가가 없어, 가장 높은 칸보다 한 등급 아래로 추정"' : ''}>${posName(x.pos)}<b>${x.tier || ''} ${x.perf}점${x.xrole ? ' · 추정' : ''}</b></span>`).join('')}</div>
     <div><h3>운명의 자리별 점수 <span class="muted" style="font-size:13px;font-weight:400">· ${posName(best.pos)}</span></h3><div class="ccurve">${curve.map((v, k) => `<div class="cc${cons === k ? ' on' : ''}"><i style="height:${Math.max(4, v - 30) / 70 * 100}%"></i><b>${v}</b><span>C${k}</span></div>`).join('')}</div>
       <p class="muted" style="margin:4px 0 0;font-size:12px">C0·C6은 GamsGo 명함·풀돌 표, C1~C5는 그 사이 추정. 두 표 등급이 같으면 같은 등급 칸 안에서 풀돌 가치만큼(5성 +6 · 4성 +4점) 올려요</p></div>
@@ -245,14 +252,15 @@ const NOTE = {
 };
 function render() {
   try { localStorage.setItem(PREF, JSON.stringify(st)); } catch (e) {}
-  for (const b of document.querySelectorAll('.elchip')) b.setAttribute('aria-pressed', b.dataset.el === st.el);
+  for (const b of document.querySelectorAll('#els .elchip')) b.setAttribute('aria-pressed', b.dataset.el === st.el);
+  for (const b of document.querySelectorAll('#rxs .rxchip')) b.setAttribute('aria-pressed', b.dataset.rx === st.rx);
   for (const b of document.querySelectorAll('#mode button')) b.setAttribute('aria-pressed', b.dataset.m === String(st.mode));
   $('#mode-note').textContent = NOTE[st.mode] || `모두 C${st.mode}이라고 보고 명함·풀돌 표 사이를 채운 추정입니다.`;
   $('#mine').checked = st.mine;
-  const list = Object.values(GP.DB).filter(d => !st.el || d.el === st.el);
+  const list = Object.values(GP.DB).filter(d => (!st.el || d.el === st.el) && (!st.rx || GP.rxOf(d.id).includes(st.rx)));
   const cells = list.flatMap(d => slots(d).map(sl => ({ d, sl })));
   const multi = list.filter(d => slots(d).length > 1).length;
-  $('#count').textContent = `${list.length}명 · 여러 자리 ${multi}명`;
+  $('#count').textContent = `${list.length}명 · 여러 자리 ${multi}명${st.rx ? ` · 특성·운명의 자리 설명에 「${st.rx}」가 나오는 캐릭터` : ''}`;
   let html = '<div></div>' + POS.map(([, n]) => `<div class="thead">${n}</div>`).join('');
   for (const [t, c, , sub] of ROWS) {
     html += `<div class="tlabel" style="--tc:${c}"><span>${t}</span><small>${sub}</small></div>`;
@@ -265,6 +273,7 @@ function render() {
   $('#tiers').innerHTML = html;
 }
 $('#els').addEventListener('click', e => { const b = e.target.closest('.elchip'); if (b) { st.el = b.dataset.el; render(); } });
+$('#rxs').addEventListener('click', e => { const b = e.target.closest('.rxchip'); if (b) { st.rx = b.dataset.rx; render(); } });
 $('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.mode = b.dataset.m; render(); } });
 $('#mine').addEventListener('change', e => { st.mine = e.target.checked; render(); });
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);

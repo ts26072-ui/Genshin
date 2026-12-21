@@ -64,6 +64,9 @@ def text(s):
 
 
 KIND = {'combat1': '일반 공격', 'combat2': '원소전투 스킬', 'combatsp': '대체 질주', 'combat3': '원소폭발'}
+# 반응 태그: 특성·고유 특성·운명의 자리 설명에 그 반응 이름이 나오면 붙임 → dex/react.js (티어표·도감의 반응 거르기)
+REACTS = ['달 감전', '달 개화', '달 결정', '별 초전도', '별 확산']
+RT = {}
 n = 0
 for id_, fn in files.items():
     try:
@@ -81,8 +84,17 @@ for id_, fn in files.items():
     }
     with open(os.path.join(OUT, id_ + '.json'), 'w', encoding='utf8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+    blob = ' '.join(x['d'] for x in out['skills'] + out['passives'] + out['cons'])
+    tags = [r for r in REACTS if r in blob]
+    if tags:
+        RT[id_] = tags
     n += 1
 print('wrote', n, 'characters')
+with open(os.path.join(OUT, 'react.js'), 'w', encoding='utf8') as f:
+    f.write('// 반응 태그(genshin-db, tools/build_dex.py가 만듦): 특성·고유 특성·운명의 자리 설명에 그 반응이 나오는 캐릭터. id → [반응, ...]\n')
+    f.write('const DEX_REACTS = ' + json.dumps(REACTS, ensure_ascii=False) + ';\n')
+    f.write('const DEX_REACT = ' + json.dumps(RT, ensure_ascii=False, separators=(',', ':')) + ';\n')
+print('react tags', {r: sum(r in t for t in RT.values()) for r in REACTS})
 
 # ───────── 무기: dex/weapons.js (도감 비교용) ─────────
 # 무기 이름(한국어) → [성급, 기초 공격력(Lv.1), 공격력 곡선, 부옵, 부옵 Lv.1 값, 부옵 곡선, 돌파 0~6단계 공격력 가산, 효과 이름, 효과 틀({0}·{1}… 자리), 재련 1~5 값]
