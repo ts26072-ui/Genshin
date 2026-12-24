@@ -504,7 +504,7 @@ html.embed body { background: transparent !important; padding: 0 !important; min
 html.embed .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
 html.embed .vp { margin: 0; }
 </style>
-<script src="shell.js?v=20261221b"></script>
+<script src="shell.js?v=20261224"></script>
 <div class="wrap">
   <header class="top">
     <div>
@@ -686,12 +686,12 @@ html.embed .vp { margin: 0; }
   </div>
 </dialog>
 
-<script src="wfit.js?v=20261221b"></script>
-<script src="builds.js?v=20261221b"></script>
-<script src="weapons.js?v=20261221b"></script>
-<script src="rot.js?v=20261221b"></script>
-<script src="names.js?v=20261221b"></script>
-<script src="account.js?v=20261221b"></script>
+<script src="wfit.js?v=20261224"></script>
+<script src="builds.js?v=20261224"></script>
+<script src="weapons.js?v=20261224"></script>
+<script src="rot.js?v=20261224"></script>
+<script src="names.js?v=20261224"></script>
+<script src="account.js?v=20261224"></script>
 <script>
 // ───────── 데이터 ─────────
 const EL = { pyro:'불', hydro:'물', anemo:'바람', electro:'번개', dendro:'풀', cryo:'얼음', geo:'바위' };
@@ -2413,13 +2413,13 @@ $('#a-wl').addEventListener('change', () => { const v = $('#a-wl').value; S.wl =
 
 // ───────── 픽업 일정 · AI 상담 ─────────
 // 픽업 일정(매주 업데이트에서 갱신). st: live 진행 중 | official 공식 발표 | leak 유출·추정(확정 아님)
-const BANNERS_AT = '2026-12-21';
+const BANNERS_AT = '2026-12-24';
 const BANNERS = [
   { v: '7.3 전반', from: '2026-12-16', to: '2027-01-05', st: 'live', five: ['anastasya', 'danica'], four: ['alyosha', 'layla', 'sucrose'], weapons: ['은빛 백야', '봄의 파도', '용의 포효', '빗물 베기', '페보니우스 장창', '제례의 악장', '산들바람 활'],
     note: '12월 16일 7.3 업데이트와 함께 시작: 「극야의 첫 여명」 아나스타샤, 「별을 섬기는 자」 다니카. 두 기원 4성은 알료샤·레일라·설탕(나무위키·game8·genshin-build 일치). 무기 기원 「신의 주조」는 은빛 백야·봄의 파도, 4성 용의 포효·빗물 베기·페보니우스 장창·제례의 악장·산들바람 활(나무위키 기원 표). 종료는 1월 5일 17:59(서버 시간, The Click·genshin-build 일치)' },
-  { v: '7.3 후반', from: '2027-01-05', to: '2027-01-26', st: 'official', five: ['barca', 'nicole'], four: [], note: '7.3 특별 방송에서 바르카·니콜 복각 공개. genshin-build는 1월 5일 18:00 ~ 1월 26일로 표기, HoYoLAB 후반 기원 공지는 아직(12월 21일 기준). 4성·무기 기원 구성은 미발표' },
-  { v: '7.4 전반', from: '2027-01-27', to: null, st: 'leak', five: ['zhongli'], four: [], names: ['평말(핑 할멈, 5성 물 장병기)'], note: '12월 17일 Beebom·The Click·GamsGo 유출 정리: 신캐 평말(핑 할멈의 본모습, 5성 물 원소 장병기) + 종려 복각. 10월 유출(5성 불 원소 활 서포터, 4성 풀 원소)과 원소·무기가 엇갈림. 리월 캐릭터 9명(종려·소·호두·감우·각청·야란·연비·중운·응광) 강화설도 있음. 모두 유출' },
-  { v: '7.4 후반', from: null, to: null, st: 'leak', five: ['sandrone', 'odette'], four: [], names: ['청평(4성 얼음 법구)'], chron: { n: '리월 집록 기원(유출)', five: ['ganyu', 'hutao', 'xianyun', 'xiao', 'yelan', 'shenhe'] }, note: '후반 산드로네·오데트 복각과 신규 4성 청평(얼음 법구) 유출(Beebom·The Click). 리월 집록 기원은 Beebom이 2월 17일~3월 10일로 적었으나 The Click은 날짜 미확인. 모두 유출' },
+  { v: '7.3 후반', from: '2027-01-05', to: '2027-01-26', st: 'official', five: ['barca', 'nicole'], four: [], note: '7.3 특별 방송에서 바르카·니콜 복각 공개. genshin-build는 1월 5일 18:00 ~ 1월 26일로 표기, HoYoLAB 후반 기원 공지는 아직(12월 24일 기준). 4성·무기 기원 구성은 미발표' },
+  { v: '7.4 전반', from: '2027-01-27', to: null, st: 'leak', five: ['zhongli'], four: [], names: ['평말(핑 할멈, 물 원소 · 5성 장병기는 유출)'], note: '12월 22일 HoYoLAB 공식 소개로 평말의 이름과 물 원소는 확정(예전 불 원소 활 서포터 유출은 빗나감). 공식 소개에 성급·무기·버전·기원 일정은 없음. 5성 장병기, 종려 복각, 1월 27일 시작은 유출(Beebom·The Click·ShowGamer). 리월 캐릭터 9명(종려·소·호두·감우·각청·야란·연비·중운·응광) 강화설도 유출' },
+  { v: '7.4 후반', from: null, to: null, st: 'leak', five: ['sandrone', 'odette'], four: [], names: ['청평(얼음 원소 · 4성 법구는 유출)'], chron: { n: '리월 집록 기원(유출)', five: ['ganyu', 'hutao', 'xianyun', 'xiao', 'yelan', 'shenhe'] }, note: '12월 22일 HoYoLAB 공식 소개로 청평의 이름과 얼음 원소는 확정. 4성 법구, 산드로네·오데트 복각은 유출(Beebom·The Click·ShowGamer)이고 청평이 전반에 나온다는 정리도 있어 엇갈림. 리월 집록 기원은 Beebom·ShowGamer가 2월 17일~3월 10일로 적었으나 전반 설도 있고 The Click은 날짜 미확인(유출)' },
   { v: '7.5', from: '2027-03-10', to: null, st: 'leak', five: [], four: [], names: ['노이(유출)'], note: '7.5 대표 신캐로 노이 유출(AllThings: 5성 풀 원소 남성, 풀·번개 동료 마스터리 강화 — 바람 서포터 설과 엇갈림). 날짜는 42일 주기 추정' },
 ];
 const BN_ST = { live: '진행 중', official: '공식', leak: '유출 · 추정' };

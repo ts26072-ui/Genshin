@@ -16,7 +16,7 @@ WEB = f'{TMP}/gpu-web'
 SLUG = 'ts26072-ui/Genshin'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 GAMSGO = 'https://www.gamsgo.com/ko/blog/%EC%9B%90%EC%8B%A0-%ED%8B%B0%EC%96%B4%ED%91%9C'
-CO = 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+CO = 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
 
 
 def run(cmd, cwd=None, check=True):
